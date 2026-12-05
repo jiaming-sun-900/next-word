@@ -53,6 +53,7 @@ body{background:var(--bg);color:var(--fg);font-family:"Newsreader","Times New Ro
 #likeBtn{flex-direction:column;align-items:center;gap:1px;border-radius:14px;padding-bottom:4px}
 #likeBtn svg{transform-origin:50% 55%;animation:beat 2.4s ease-in-out infinite}
 #likeBtn:hover svg{animation:none;transform:scale(1.15)}
+#likeBtn.liked svg{animation:none}
 @keyframes beat{0%,32%,100%{transform:scale(1)}8%{transform:scale(1.14)}16%{transform:scale(1)}24%{transform:scale(1.09)}}
 #likeBtn.liked{opacity:1}
 #likeBtn.liked path{fill:var(--red);stroke:var(--red)}
