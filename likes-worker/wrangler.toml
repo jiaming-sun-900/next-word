@@ -1,0 +1,8 @@
+name = "next-word-likes"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "next-word-likes"
+database_id = "986f1e6e-d6d3-4723-9579-6403ccf2642f"

@@ -4,7 +4,7 @@ Play it: https://jiaming-sun-900.github.io/next-word/
 
 A small word-guessing game built on the Provo Corpus. You get one passage, revealed one word at a time, and you guess each next word. After each guess you see what the students in the original study guessed, and if you want, what GPT-2 small predicted.
 
-Nothing you type is stored or sent anywhere. The page is a single `index.html` plus `provo.json`.
+Nothing you type is stored or sent anywhere. The heart in the corner keeps only an anonymous total, counted by a small Cloudflare Worker with a D1 table (`likes-worker/`); it stores no IPs, cookies or identities. The page itself is a single `index.html` plus `provo.json`.
 
 ## Data
 
