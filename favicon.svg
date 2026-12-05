@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- A word, then the blank you guess: ink "a" on ivory, sage underline for the next word. -->
+  <rect width="32" height="32" rx="7" fill="#f0eee6"/>
+  <text x="10" y="21.5" font-family="Georgia,'Times New Roman',serif" font-size="19" font-weight="700" text-anchor="middle" fill="#1f1e1d">a</text>
+  <rect x="17" y="19.5" width="11" height="3" rx="1.5" fill="#4f7d52"/>
+</svg>
