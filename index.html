@@ -99,6 +99,10 @@ body{background:var(--bg);color:var(--fg);font-family:"Newsreader","Times New Ro
 .btn:focus,.icon:focus,input:focus{outline:none}
 .toggle input:focus-visible+span{outline:2px solid var(--fg);outline-offset:3px}
 .row-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+#intro .row-actions{justify-content:space-between;padding-right:5px}
+.btn.inverse{background:var(--fg);color:var(--bg);text-decoration:none;box-shadow:5px 5px 0 color-mix(in srgb,var(--fg) 40%,var(--bg))}
+.btn.inverse:hover{box-shadow:2px 2px 0 color-mix(in srgb,var(--fg) 40%,var(--bg))}
+.btn.inverse:active{box-shadow:0 0 0 transparent}
 
 /* game */
 .status{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:20px;color:var(--muted);margin-bottom:10px}
@@ -156,9 +160,7 @@ input::placeholder{color:var(--muted);font-style:italic}
 .stat span{font-size:18px;color:var(--muted)}
 
 /* collapsed source note, bottom-left */
-.about{position:fixed;left:18px;bottom:14px;z-index:5;display:flex;align-items:center;gap:2px}
-.reportlink{font-size:18px;font-style:italic;color:var(--muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:color .2s ease}
-.reportlink:hover{color:var(--fg)}
+.about{position:fixed;left:18px;bottom:14px;z-index:5}
 #infoBtn svg{width:30px;height:30px}
 #infoBtn:hover svg{transform:scale(1.12)}
 .aboutnote{position:absolute;left:4px;bottom:54px;width:min(440px,calc(100vw - 40px));background:var(--bg);border:1px solid var(--t20);border-radius:14px;
@@ -178,7 +180,7 @@ input::placeholder{color:var(--muted);font-style:italic}
   .big{font-size:38px}.lede{font-size:21px}.lede.muted{font-size:18px}
   .status{font-size:17px}.vline{font-size:20px}.lab{font-size:19px}.toggle{font-size:17px}.chartwrap{padding:14px 0 4px}.chart{gap:10px 12px}
   .stats{grid-template-columns:1fr;gap:10px}.stat b{font-size:40px}
-  .about{left:8px;bottom:6px}#infoBtn svg{width:26px;height:26px}.aboutnote{font-size:14px}.reportlink{font-size:15px}
+  .about{left:8px;bottom:6px}#infoBtn svg{width:26px;height:26px}.aboutnote{font-size:14px}
 }
 </style>
 </head>
@@ -201,7 +203,7 @@ input::placeholder{color:var(--muted);font-style:italic}
       <h1 class="big">Guess the Next Word</h1>
       <p class="lede">A short passage appears one word at a time. Before each new word, type the word you expect. After every guess you'll see what about 40 university students guessed at the same spot, and, if you like, what the language model GPT-2 expected.</p>
       <p class="lede muted">470 students at Brigham Young University did exactly this for the Provo Corpus. One passage takes about three minutes.</p>
-      <div class="row-actions"><button class="btn primary" id="start" disabled>Loading passages…</button></div>
+      <div class="row-actions"><button class="btn primary" id="start" disabled>Loading passages…</button><a class="btn inverse" href="report/">Read the report</a></div>
     </div>
   </section>
 
@@ -251,7 +253,6 @@ input::placeholder{color:var(--muted);font-style:italic}
 
 <div class="about" id="about">
   <button class="icon" id="infoBtn" aria-label="About the data" aria-expanded="false" aria-controls="aboutNote" title="About the data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button>
-  <a class="reportlink" href="report/">Read the report</a>
   <div class="aboutnote" id="aboutNote" role="dialog" aria-label="About the data">
     <p>Passages and student guesses: the Provo Corpus (Luke &amp; Christianson, 2018, <i>Behavior Research Methods</i> 50:826–833; <a href="https://osf.io/sjefs/">OSF</a>, CC-BY 4.0), shown lowercased after the authors' spelling correction.</p>
     <p>GPT-2 numbers are GPT-2 small's probability for each word, computed for a BME 4191 class project by Jiaming Sun (<a href="report/">report</a>).</p>
@@ -283,7 +284,7 @@ input::placeholder{color:var(--muted);font-style:italic}
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
   fetch("provo.json").then(r => r.json()).then(d => {
-    DATA = d; $("start").disabled = false; $("start").textContent = "Start a passage";
+    DATA = d; $("start").disabled = false; $("start").textContent = "Start the game";
   }).catch(() => { $("start").textContent = "Could not load the passages"; });
 
   function show(v){ for (const id of ["intro","game","end"]) $(id).hidden = id !== v; $("newBtn").hidden = $("homeBtn").hidden = v === "intro"; }
