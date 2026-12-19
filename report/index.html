@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f0eee6">
+<script>(function(){var s=null;try{s=localStorage.getItem("theme")}catch(e){}
+var d=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+if(d){document.documentElement.dataset.theme="dark";document.querySelector('meta[name="theme-color"]').content="#1f1e1d"}})();</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>The report · Guess the Next Word</title>
+<meta name="description" content="Do students and a language model disagree more about the next word in science text? Report, slides and working documents for BME 4191 Project 5.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#f0eee6;--ink:#1f1e1d;--bg:var(--ivory);--fg:var(--ink);--ease:cubic-bezier(.65,0,.35,1)}
+[data-theme="dark"]{--bg:var(--ink);--fg:var(--ivory)}
+html{color-scheme:light}[data-theme="dark"]{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Newsreader","Times New Roman",serif;font-size:24px;line-height:1.5;
+  font-variation-settings:"opsz" 24;transition:background-color .5s var(--ease),color .5s var(--ease)}
+main{max-width:860px;margin:0 auto;padding:96px 28px 80px}
+h1{font-size:46px;line-height:1.15;font-weight:500;font-variation-settings:"opsz" 60;margin:0 0 14px}
+.by{font-style:italic;margin:0 0 40px}
+h2{font-size:29px;font-weight:500;font-variation-settings:"opsz" 36;margin:56px 0 10px}
+p{margin:0 0 18px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+ul{list-style:none;padding:0;margin:0}
+li{margin:0 0 16px}
+li a{font-weight:600}
+li span{font-style:italic}
+.icons{position:absolute;top:14px;right:18px;display:flex;gap:4px}
+.icon{background:none;border:0;color:inherit;padding:9px;border-radius:50%;cursor:pointer;opacity:.7;display:flex;transition:opacity .2s ease}
+.icon:hover{opacity:1}
+.icon svg{width:34px;height:34px;overflow:visible;transition:transform .25s ease}
+#homeBtn:hover svg{transform:scale(1.15)}
+.sun{display:none}[data-theme="dark"] .moon{display:none}[data-theme="dark"] .sun{display:block}
+#themeBtn:hover .moon{transform:scale(1.15) rotate(-12deg)}
+#themeBtn:hover .sun{transform:scale(1.15)}
+.rays{transform-origin:12px 12px;transition:transform .5s cubic-bezier(.34,1.2,.64,1)}
+#themeBtn:hover .rays{transform:rotate(45deg)}
+@media (max-width:700px){body{font-size:20px}h1{font-size:34px}h2{font-size:24px}main{padding:76px 20px 60px}.icons{top:6px;right:8px}}
+</style>
+</head>
+<body>
+<div class="icons">
+  <a class="icon" id="homeBtn" href="../" aria-label="Back to the game" title="Back to the game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg></a>
+  <button class="icon" id="themeBtn" aria-label="Switch to dark mode">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></g></svg>
+  </button>
+</div>
+<main>
+  <h1>Do students and a language model disagree more about the next word in science text?</h1>
+  <p class="by">Jiaming Sun · BME 4191, Project 5 · December 2026</p>
+
+  <p>I compared the next-word guesses of about 40 university students per word with the next-word probabilities of GPT-2 small, across 48 non-fiction passages of the Provo Corpus. I predicted that the two would disagree more in science and technology passages than in other non-fiction. They did not.</p>
+  <p>Disagreement, measured per word as Jensen-Shannon divergence and averaged per passage, was large overall (0.48, about six times a sampling-noise floor of 0.08). Science minus other non-fiction was −0.018 (95% bootstrap interval −0.043 to 0.007). By the rule fixed before the result, this is no evidence of a difference. Three larger models (GPT-2 XL, Pythia-1.4B, Pythia-2.8B) gave estimates in the same direction.</p>
+  <p>The game on the front page uses the same passages and the same GPT-2 numbers.</p>
+
+  <h2>Read</h2>
+  <ul>
+    <li><a href="report.pdf">Report</a> <span>8 pages</span></li>
+    <li><a href="slides.pdf">Slides</a> <span>the 6-minute class talk</span></li>
+  </ul>
+
+  <h2>Working documents</h2>
+  <p>Written before and during the analysis, so every choice can be checked against when it was made.</p>
+  <ul>
+    <li><a href="prd.pdf">PRD</a> <span>the analysis specification as executed</span></li>
+    <li><a href="vcm.pdf">Versioned Claim Memo</a> <span>the claim, its limits and every revision</span></li>
+    <li><a href="dra.pdf">Data Reality Audit</a> <span>what the Provo data actually contain</span></li>
+  </ul>
+</main>
+<script>
+(() => {
+  const btn = document.getElementById("themeBtn");
+  const isDark = () => document.documentElement.dataset.theme === "dark";
+  const sync = () => btn.setAttribute("aria-label", isDark() ? "Switch to light mode" : "Switch to dark mode");
+  btn.addEventListener("click", () => {
+    const d = !isDark(), root = document.documentElement;
+    if (d) root.dataset.theme = "dark"; else delete root.dataset.theme;
+    document.querySelector('meta[name="theme-color"]').content = d ? "#1f1e1d" : "#f0eee6";
+    try { localStorage.setItem("theme", d ? "dark" : "light"); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

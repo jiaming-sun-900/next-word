@@ -156,7 +156,9 @@ input::placeholder{color:var(--muted);font-style:italic}
 .stat span{font-size:18px;color:var(--muted)}
 
 /* collapsed source note, bottom-left */
-.about{position:fixed;left:18px;bottom:14px;z-index:5}
+.about{position:fixed;left:18px;bottom:14px;z-index:5;display:flex;align-items:center;gap:2px}
+.reportlink{font-size:18px;font-style:italic;color:var(--muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:color .2s ease}
+.reportlink:hover{color:var(--fg)}
 #infoBtn svg{width:30px;height:30px}
 #infoBtn:hover svg{transform:scale(1.12)}
 .aboutnote{position:absolute;left:4px;bottom:54px;width:min(440px,calc(100vw - 40px));background:var(--bg);border:1px solid var(--t20);border-radius:14px;
@@ -176,7 +178,7 @@ input::placeholder{color:var(--muted);font-style:italic}
   .big{font-size:38px}.lede{font-size:21px}.lede.muted{font-size:18px}
   .status{font-size:17px}.vline{font-size:20px}.lab{font-size:19px}.toggle{font-size:17px}.chartwrap{padding:14px 0 4px}.chart{gap:10px 12px}
   .stats{grid-template-columns:1fr;gap:10px}.stat b{font-size:40px}
-  .about{left:8px;bottom:6px}#infoBtn svg{width:26px;height:26px}.aboutnote{font-size:14px}
+  .about{left:8px;bottom:6px}#infoBtn svg{width:26px;height:26px}.aboutnote{font-size:14px}.reportlink{font-size:15px}
 }
 </style>
 </head>
@@ -249,9 +251,10 @@ input::placeholder{color:var(--muted);font-style:italic}
 
 <div class="about" id="about">
   <button class="icon" id="infoBtn" aria-label="About the data" aria-expanded="false" aria-controls="aboutNote" title="About the data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button>
+  <a class="reportlink" href="report/">Read the report</a>
   <div class="aboutnote" id="aboutNote" role="dialog" aria-label="About the data">
     <p>Passages and student guesses: the Provo Corpus (Luke &amp; Christianson, 2018, <i>Behavior Research Methods</i> 50:826–833; <a href="https://osf.io/sjefs/">OSF</a>, CC-BY 4.0), shown lowercased after the authors' spelling correction.</p>
-    <p>GPT-2 numbers are GPT-2 small's probability for each word, computed for a BME 4191 class project by Jiaming Sun.</p>
+    <p>GPT-2 numbers are GPT-2 small's probability for each word, computed for a BME 4191 class project by Jiaming Sun (<a href="report/">report</a>).</p>
     <p>Nothing you type is stored or sent anywhere. The heart keeps only an anonymous total.</p>
   </div>
 </div>
