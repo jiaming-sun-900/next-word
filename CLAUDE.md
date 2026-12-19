@@ -14,7 +14,7 @@ Follows Jiaming's `ivory-ink` skill (instrument register). Choices made for this
 - Heart: line icon, beats on its own until clicked, then turns solid red and stops beating. Unlimited clicks, batched into a few requests, no identities stored.
 - Source citation folded into a bottom-left (i) popover.
 - Intro: "Start the game" on the left and, on the same row aligned to the text's right edge, an inverted (ink-filled) "Read the report" button to `report/`.
-- `report/`: page-register page (one column, normal scroll) with a "Back to the game" link, ink rules beside the section headings, the abstract and the PDFs: report, slides, PRD, VCM, DRA. The PDF links open in a new tab. The PRD, VCM and DRA PDFs were rendered from the course repo Markdown in Newsreader with headless Chrome.
+- `report/`: page-register page (one column, normal scroll) with a "Back to the game" link, ink rules beside the section headings, the abstract and the PDFs: report, slides, PRD, VCM, DRA. The links open in a new tab, in small viewer pages (report.html etc.) that embed the PDF so the tab shows the Next Word title and favicon; phones go straight to the PDF. The PRD, VCM and DRA PDFs were rendered from the course repo Markdown in Newsreader with headless Chrome.
 - Buttons: OmniGeoQuiz retro hard shadow. No focus rings on inputs and buttons.
 - Result panel: verdict pill on its own line (green right, red wrong, gray skipped), then the sentence; chart centered in the remaining space; the "you" tag sits to the right of the bar in signature purple, the "actual" word is green; the label column never shifts.
 - The answer is shown without its punctuation.
